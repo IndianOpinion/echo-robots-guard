@@ -39,13 +39,27 @@ runtime.
 
 ### With Composer
 
+The package is not on Packagist yet (the listing is pending), so add this
+repository first, then require it:
+
 ```sh
+composer config repositories.echo-robots-guard '{"type": "vcs", "url": "https://github.com/IndianOpinion/echo-robots-guard", "no-api": true}'
 composer require indianopinion/echo-robots-guard
 ```
 
+`"no-api": true` makes Composer read the repository with `git` instead of
+the GitHub API, so it works without a GitHub token after the API's anonymous
+limit (60 requests an hour) is used up. The download itself can still go
+through the API; if GitHub refuses it, Composer falls back to a clone, and
+`composer require --prefer-source indianopinion/echo-robots-guard` skips the
+API altogether. The plugin has no Composer dependencies, so nothing else
+needs a repository entry. Once the package is on Packagist, the
+`composer config` line can go.
+
 With `composer/installers` (most Bedrock-style setups) the package lands in
-your plugins directory because its type is `wordpress-plugin`. Activate it as
-above.
+your plugins directory because its type is `wordpress-plugin`. Without it,
+the package stays in `vendor/indianopinion/echo-robots-guard/`; move or
+symlink it into `wp-content/plugins/`. Activate it as above.
 
 ### As a must-use plugin
 
