@@ -152,6 +152,10 @@ class Parser
     /**
      * The product token of a User-agent value (RFC 9309 2.2.1): "*", or the
      * leading run of letters, "_" and "-". Null when the value names nobody.
+     *
+     * The RFC allows only those characters in a product token, so any other
+     * character ends it: "ExampleBot/2.1" gives "ExampleBot" and "MJ12bot"
+     * gives "MJ". Google's open-source parser reads the value the same way.
      */
     public static function productToken(string $value): ?string
     {

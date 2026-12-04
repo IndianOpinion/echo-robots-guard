@@ -6,6 +6,13 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- README and docblocks: say plainly that a product token holds only letters,
+  `_` and `-` (RFC 9309 2.2.1), so a digit ends it (`User-agent: MJ12bot`
+  names `MJ`), as in Google's open-source parser. Tests pin this, and that
+  `may_fetch()` refuses a token with a digit (#6).
+
 ## [0.1.0] - 2026-11-11
 
 ### Added

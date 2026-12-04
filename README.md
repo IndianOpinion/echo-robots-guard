@@ -133,9 +133,17 @@ Echo item URL
 ```
 
 - **Parsing** follows RFC 9309: groups, exact product-token match (never a
-  prefix), merged groups, `*` fallback only when no group names your token,
+  prefix match between tokens), merged groups, `*` fallback only when no group names your token,
   longest match wins, Allow wins a tie, `*` and `$`, percent-encoding
   normalisation, a 500 KiB parse limit, and `/robots.txt` always allowed.
+- **Product tokens** hold only letters, `_` and `-` (RFC 9309 2.2.1). A
+  `User-agent` value is read up to its first other character, so
+  `ExampleBot/2.1` names `ExampleBot`, and `MJ12bot` names `MJ`: a digit
+  ends the token. Google's open-source robots.txt parser reads the value the
+  same way. Your own token is held to the same rule, and `may_fetch()` with a
+  token containing a digit throws `InvalidTokenException`. If you call
+  `Matcher` directly with such a token, it names no group, so only the `*`
+  group applies.
   The parser and matcher are plain PHP classes under `src/Robots/` with no
   WordPress dependency; [`examples/check-robots-standalone.php`](examples/check-robots-standalone.php)
   uses them on their own.

@@ -224,6 +224,14 @@ apart, and what the build does:
   still starts a new group when it follows a rule line; the group then
   applies to no token. Ignoring the line outright would attach the rules
   that follow it to the previous group.
+- **Digits in a User-agent value** end the product token, so
+  `User-agent: MJ12bot` names `MJ` (P14). RFC 9309 2.2.1 says a product
+  token MUST contain only letters, `_` and `-`, and Google's open-source
+  parser reads the value the same way. A leniency that kept digits was
+  considered and not taken: the plugin's own token cannot hold a digit, so it
+  would change no decision for this plugin's token, and it would make this
+  parser disagree with the RFC and with the parser most publishers test
+  their files against. The README says so, and the tests pin it.
 - **3xx without a Location header** is unreachable (`redirect`).
 - **Stale window** is measured from when the 2xx copy was fetched.
 - **Skip list entries** match a host exactly; an entry starting with `.`

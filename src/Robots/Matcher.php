@@ -59,6 +59,11 @@ final class Matcher
      * Decides a path that is already normalised with Normalizer::path().
      * The path includes "?" and the query when there is one.
      *
+     * $token is expected to be a valid product token (letters, "_" and "-",
+     * see Parser::productToken()). A token with any other character, such as
+     * a digit, can never equal a parsed group name, so only the "*" group
+     * applies to it.
+     *
      * Rules are tried longest first (Allow first on a tie), so the first
      * match is the answer (M3, M4). A path that matches nothing costs one
      * pass over the rules.
