@@ -121,6 +121,13 @@ final class ApiTest extends TestCase
         may_fetch('https://a.example/x', 'Bad Token!');
     }
 
+    public function testTokenWithADigitThrows(): void
+    {
+        // RFC 9309 2.2.1 allows only letters, "_" and "-" in a product token.
+        $this->expectException(InvalidTokenException::class);
+        may_fetch('https://a.example/x', 'MJ12bot');
+    }
+
     public function testT102EchoAndApiCountersApart(): void
     {
         apply_filters(EchoIntegration::FILTER, 'https://a.example/blocked');

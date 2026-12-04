@@ -286,6 +286,10 @@ final class ParserTest extends TestCase
             'wildcard' => ['*', '*'],
             'wildcard with suffix' => ['*bot', null],
             'digits first' => ['2Bot', null],
+            // RFC 9309 2.2.1: a digit is not a token character, so it ends
+            // the token, as in Google's open-source parser.
+            'digit inside' => ['MJ12bot', 'MJ'],
+            'digit at the end' => ['ExampleBot2', 'ExampleBot'],
             'empty' => ['', null],
         ];
     }
@@ -302,6 +306,20 @@ final class ParserTest extends TestCase
         self::assertCount(2, $file->groups);
         self::assertTrue(self::allowed($file, '/b'));
         self::assertSame([], $file->groups[1]->agents);
+    }
+
+    public function testDigitNamedAgentIsReadUpToTheDigit(): void
+    {
+        $file = (new Parser())->parse("User-agent: MJ12bot\nDisallow: /secret\n\nUser-agent: *\nAllow: /\n");
+        self::assertSame([['MJ'], ['*']], array_map(static fn ($g) => $g->agents, $file->groups));
+        // The group applies to the token it names under the RFC grammar...
+        self::assertFalse(Matcher::decide($file, 'MJ', '/secret')->allowed);
+        // ...and a token that is not a valid product token names no group.
+        $decision = Matcher::decide($file, 'MJ12bot', '/secret');
+        self::assertTrue($decision->allowed);
+        self::assertSame('*', $decision->agent);
+        // Tokens are still compared whole: the group is not a prefix of others.
+        self::assertSame('*', Matcher::decide($file, 'MJX', '/secret')->agent);
     }
 
     public function testRoundTripThroughArray(): void
