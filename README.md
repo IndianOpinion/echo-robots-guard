@@ -39,27 +39,51 @@ runtime.
 
 ### With Composer
 
-The package is not on Packagist yet (the listing is pending), so add this
-repository first, then require it:
+The package is not on Packagist yet (the listing is pending), so tell
+Composer where it lives first. The package type is `wordpress-plugin`, and
+Composer puts such a package in `vendor/`, where WordPress never loads it,
+unless the project uses
+[`composer/installers`](https://github.com/composer/installers). This
+package does not pull that in, so the project has to. Run these where your
+`composer.json` is (run `composer init` first if there is none):
 
 ```sh
 composer config repositories.echo-robots-guard '{"type": "vcs", "url": "https://github.com/IndianOpinion/echo-robots-guard", "no-api": true}'
+composer config allow-plugins.composer/installers true
+composer require composer/installers
 composer require indianopinion/echo-robots-guard
 ```
 
-`"no-api": true` makes Composer read the repository with `git` instead of
-the GitHub API, so it works without a GitHub token after the API's anonymous
-limit (60 requests an hour) is used up. The download itself can still go
-through the API; if GitHub refuses it, Composer falls back to a clone, and
-`composer require --prefer-source indianopinion/echo-robots-guard` skips the
-API altogether. The plugin has no Composer dependencies, so nothing else
-needs a repository entry. Once the package is on Packagist, the
-`composer config` line can go.
+- `allow-plugins`: `composer/installers` is a Composer plugin, and Composer
+  2.2 and later refuse to run a plugin that `allow-plugins` does not list.
+  Without that line, `composer require composer/installers` stops with
+  "blocked by your allow-plugins config" when it cannot ask (CI, scripts,
+  `--no-interaction`).
+- Where the plugin lands: `composer/installers` puts it in
+  `wp-content/plugins/echo-robots-guard/` relative to `composer.json`. That
+  is your site's plugins directory only when `composer.json` sits in the
+  WordPress root (next to `wp-config.php`). If it sits elsewhere, say where
+  the plugins directory is **before** requiring the plugin, with the path
+  relative to `composer.json`, for example for WordPress in `web/`:
 
-With `composer/installers` (most Bedrock-style setups) the package lands in
-your plugins directory because its type is `wordpress-plugin`. Without it,
-the package stays in `vendor/indianopinion/echo-robots-guard/`; move or
-symlink it into `wp-content/plugins/`. Activate it as above.
+  ```sh
+  composer config --json extra.installer-paths '{"web/wp-content/plugins/{$name}/": ["type:wordpress-plugin"]}'
+  ```
+
+  Bedrock and similar projects already set `installer-paths` and allow the
+  plugin, so there only the first and last commands are needed.
+- `"no-api": true` makes Composer read the repository with `git` over HTTPS
+  instead of the GitHub API, so it works without a GitHub token after the
+  API's anonymous limit (60 requests an hour) is used up. The machine
+  running Composer needs `git`. The download itself can still go through
+  the API; if GitHub refuses it, Composer falls back to a clone, and
+  `composer require --prefer-source indianopinion/echo-robots-guard` skips
+  the API altogether.
+
+The plugin has no Composer dependencies and loads its own autoloader, so
+nothing else needs a repository entry and no `vendor/autoload.php` is
+needed. Activate it as above. Once the package is on Packagist, the
+`repositories` entry can go.
 
 ### As a must-use plugin
 
