@@ -6,6 +6,13 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- The schema version is written only after the cache table is checked to
+  have every column. A failed or partial table change used to be stamped as
+  current anyway and never retried; now the old version stays and the next
+  activation or first use tries again (#15).
+
 ### Changed
 
 - README: the Composer install now works while the Packagist listing is
