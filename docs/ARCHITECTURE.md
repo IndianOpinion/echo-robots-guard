@@ -90,6 +90,7 @@ WP-CLI `check`) calls the same `Guard::check` with context `api`.
 | robots.txt cache | table `{base_prefix}echo_robots_guard_cache`, network-wide; object cache group `echo_robots_guard` (global) in front | n/a | uninstall (table dropped), daily purge of dead rows |
 | Schema version | network option `echo_robots_guard_db_version` | n/a | uninstall |
 | Purge schedule | cron event `echo_robots_guard_purge`, daily | n/a | deactivation, uninstall |
+| Setup notice dismissed | user option `echo_robots_guard_notice_dismissed` (user meta with the site's table prefix), per user and site; holds the token the notice was dismissed for, so a new unconfirmed token shows it again | n/a | uninstall |
 
 Cache table columns:
 

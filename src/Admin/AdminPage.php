@@ -25,6 +25,14 @@ final class AdminPage
 
     public const CLEAR_ACTION = 'echo_robots_guard_clear';
 
+    public const DISMISS_ACTION = 'echo_robots_guard_dismiss_notice';
+
+    /**
+     * Per-user, per-site option (user meta with the site's table prefix)
+     * holding the token the user dismissed the setup notice for.
+     */
+    public const DISMISS_OPTION = 'echo_robots_guard_notice_dismissed';
+
     public const LONG_UNREACHABLE = 604800;
 
     public function __construct(
@@ -43,6 +51,9 @@ final class AdminPage
         });
         add_action('admin_post_' . self::CLEAR_ACTION, function (): void {
             $this->redirect($this->handleClear($this->post()));
+        });
+        add_action('admin_post_' . self::DISMISS_ACTION, function (): void {
+            $this->redirect($this->handleDismiss());
         });
         add_action('admin_notices', [$this, 'globalNotice']);
     }
@@ -188,12 +199,42 @@ final class AdminPage
         if ($screen instanceof \WP_Screen && str_contains($screen->id, self::SLUG)) {
             return;
         }
+        if ($this->dismissedFor() === $this->settings->token()) {
+            return;
+        }
         printf(
-            '<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
+            '<div class="notice notice-warning"><p>%s <a href="%s">%s</a> <a href="%s">%s</a></p></div>',
             esc_html__('Echo Robots Guard is using a product token derived from the site title.', 'echo-robots-guard'),
             esc_url(add_query_arg(['page' => self::SLUG], admin_url('tools.php'))),
-            esc_html__('Confirm or change the token.', 'echo-robots-guard')
+            esc_html__('Confirm or change the token.', 'echo-robots-guard'),
+            esc_url(wp_nonce_url(add_query_arg(['action' => self::DISMISS_ACTION], admin_url('admin-post.php')), self::DISMISS_ACTION)),
+            esc_html__('Dismiss', 'echo-robots-guard')
         );
+    }
+
+    /**
+     * Hides the setup notice for the current user on this site, for the
+     * token in use now. If the token changes while still unconfirmed (a
+     * constant, a filter or the stored value), the notice comes back.
+     * Returns the URL to go back to.
+     */
+    public function handleDismiss(): string
+    {
+        check_admin_referer(self::DISMISS_ACTION);
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('You are not allowed to dismiss this notice.', 'echo-robots-guard'), '', ['response' => 403]);
+        }
+        update_user_option(get_current_user_id(), self::DISMISS_OPTION, $this->settings->token());
+        $back = wp_get_referer();
+
+        return is_string($back) && $back !== '' ? $back : admin_url();
+    }
+
+    private function dismissedFor(): string
+    {
+        $value = get_user_option(self::DISMISS_OPTION);
+
+        return is_string($value) ? $value : '';
     }
 
     /**

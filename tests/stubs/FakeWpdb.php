@@ -22,6 +22,13 @@ class FakeWpdb
     /** @var list<string> */
     public array $queries = [];
 
+    public function get_blog_prefix(?int $blog = null): string
+    {
+        $blog ??= \WpStub::$blog;
+
+        return $blog > 1 ? $this->base_prefix . $blog . '_' : $this->base_prefix;
+    }
+
     public function get_charset_collate(): string
     {
         return 'DEFAULT CHARACTER SET utf8mb4';

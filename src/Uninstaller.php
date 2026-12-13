@@ -29,6 +29,7 @@ final class Uninstaller
             // Each site has its own cron list. The purge is scheduled on the
             // main site, but clear it everywhere in case the main site changed.
             wp_clear_scheduled_hook(Plugin::PURGE_EVENT);
+            self::deleteDismissals();
             if ($switched) {
                 restore_current_blog();
             }
@@ -38,5 +39,18 @@ final class Uninstaller
             wp_cache_flush_group(Cache::GROUP);
         }
         TableStore::drop();
+    }
+
+    /**
+     * Setup notice dismissals are user options, stored as user meta under
+     * the current site's table prefix.
+     */
+    private static function deleteDismissals(): void
+    {
+        global $wpdb;
+        if (!is_object($wpdb) || !method_exists($wpdb, 'get_blog_prefix')) {
+            return;
+        }
+        delete_metadata('user', 0, $wpdb->get_blog_prefix() . Admin\AdminPage::DISMISS_OPTION, '', true);
     }
 }

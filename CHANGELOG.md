@@ -6,6 +6,13 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- The "token derived from the site title" notice has a Dismiss link. It
+  hides the notice for that administrator on that site (other administrators
+  still see it), until the token changes. Uninstall removes the dismissals
+  (#14).
+
 ### Changed
 
 - README: the Composer install now works while the Packagist listing is
