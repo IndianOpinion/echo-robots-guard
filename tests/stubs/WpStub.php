@@ -68,6 +68,13 @@ final class WpStub
 
     public static string $blogname = 'Daily Example';
 
+    public static int $userId = 1;
+
+    /** @var array<int, array<string, mixed>> */
+    public static array $userMeta = [];
+
+    public static string|false $referer = false;
+
     public static function reset(): void
     {
         self::$hooks = [];
@@ -90,6 +97,9 @@ final class WpStub
         self::$scheduled = [];
         self::$menuPages = [];
         self::$blogname = 'Daily Example';
+        self::$userId = 1;
+        self::$userMeta = [];
+        self::$referer = false;
         $_POST = [];
         $_REQUEST = [];
         $GLOBALS['wpdb'] = new FakeWpdb();

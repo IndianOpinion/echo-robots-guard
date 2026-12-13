@@ -320,8 +320,9 @@ days. `wp echo-robots-guard stats` and `log` show the same.
 **How do I remove its data after using it as a must-use plugin?** Delete the
 options `echo_robots_guard_settings`, `echo_robots_guard_counters` and
 `echo_robots_guard_log` on each site, the network option
-`echo_robots_guard_db_version`, and drop the table
-`{base_prefix}echo_robots_guard_cache`. As a normal plugin, deleting it from
+`echo_robots_guard_db_version`, the user meta
+`{prefix}echo_robots_guard_notice_dismissed` (one per site prefix), and drop
+the table `{base_prefix}echo_robots_guard_cache`. As a normal plugin, deleting it from
 the Plugins screen does all of this on every site.
 
 **Does it phone home?** No. The only outbound request is the robots.txt

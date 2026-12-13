@@ -421,6 +421,49 @@ function add_management_page(string $pageTitle, string $menuTitle, string $capab
     return 'tools_page_' . $slug;
 }
 
+function wp_nonce_url(string $url, string $action): string
+{
+    return add_query_arg(['_wpnonce' => 'nonce-' . $action], $url);
+}
+
+function wp_get_referer(): string|false
+{
+    return WpStub::$referer;
+}
+
+function get_current_user_id(): int
+{
+    return WpStub::$userId;
+}
+
+function get_user_option(string $option, int $user = 0): mixed
+{
+    $user = $user === 0 ? WpStub::$userId : $user;
+    $key = $GLOBALS['wpdb']->get_blog_prefix() . $option;
+
+    return WpStub::$userMeta[$user][$key] ?? false;
+}
+
+function update_user_option(int $user, string $option, mixed $value, bool $global = false): bool
+{
+    $key = ($global ? '' : $GLOBALS['wpdb']->get_blog_prefix()) . $option;
+    WpStub::$userMeta[$user][$key] = $value;
+
+    return true;
+}
+
+function delete_metadata(string $type, int $id, string $key, mixed $value = '', bool $all = false): bool
+{
+    if ($type !== 'user' || !$all) {
+        return false;
+    }
+    foreach (array_keys(WpStub::$userMeta) as $user) {
+        unset(WpStub::$userMeta[$user][$key]);
+    }
+
+    return true;
+}
+
 function wp_safe_redirect(string $location): bool
 {
     throw new WpRedirectException($location);
