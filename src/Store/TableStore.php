@@ -31,13 +31,39 @@ final class TableStore implements EntryStore
     }
 
     /**
-     * Creates or upgrades the table when the stored schema version differs.
+     * Every column the current schema needs. install() stamps the schema
+     * version only when all of them are present.
      */
-    public static function install(): void
+    public const COLUMNS = [
+        'origin_hash',
+        'origin',
+        'outcome',
+        'status',
+        'error_class',
+        'body',
+        'bytes',
+        'fetched_at',
+        'expires_at',
+        'body_fetched_at',
+        'unreachable_since',
+    ];
+
+    /**
+     * Creates or upgrades the table when the stored schema version differs.
+     *
+     * The version is stamped only after the table is checked to have every
+     * column. dbDelta() reports no errors and can skip a column add (a DDL
+     * statement refused, a process killed mid-way), so stamping blindly
+     * would leave the table short for good. When a column is missing the
+     * old version stays, and the next activation or first use tries again.
+     *
+     * @return bool True when the table is at the current version.
+     */
+    public static function install(): bool
     {
         global $wpdb;
         if (get_site_option(self::VERSION_OPTION) === self::DB_VERSION) {
-            return;
+            return true;
         }
         $table = self::tableName();
         $collate = $wpdb->get_charset_collate();
@@ -60,7 +86,28 @@ final class TableStore implements EntryStore
             require_once ABSPATH . 'wp-admin/includes/upgrade.php';
         }
         dbDelta($sql);
+        if (self::missingColumns() !== []) {
+            return false;
+        }
         update_site_option(self::VERSION_OPTION, self::DB_VERSION);
+
+        return true;
+    }
+
+    /**
+     * Columns of the current schema the table does not have. A table that
+     * does not exist is missing every column.
+     *
+     * @return list<string>
+     */
+    public static function missingColumns(): array
+    {
+        global $wpdb;
+        $table = self::tableName();
+        $present = $wpdb->get_col("SHOW COLUMNS FROM {$table}"); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        $present = array_map('strtolower', array_map('strval', is_array($present) ? $present : []));
+
+        return array_values(array_diff(self::COLUMNS, $present));
     }
 
     public static function drop(): void

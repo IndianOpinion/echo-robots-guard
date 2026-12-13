@@ -126,7 +126,10 @@ the table answers them. Why a table rather than transients:
   expires takes its stale copy with it.
 
 Costs: a `CREATE TABLE` on activation (and on first use for must-use
-installs, guarded by the schema version option), and expired rows that do
+installs, guarded by the schema version option; the version is written
+only after `SHOW COLUMNS` finds every column, so an upgrade that `dbDelta()`
+could not finish is tried again on the next activation or first use), and
+expired rows that do
 not vanish on their own. A daily cron event deletes rows that are expired
 and hold no 2xx copy younger than the longest allowed stale window. The
 object cache entry lives until the row's expiry; after that a read goes to

@@ -22,6 +22,12 @@ class FakeWpdb
     /** @var list<string> */
     public array $queries = [];
 
+    /** @var array<string, list<string>> table => column names */
+    public array $columns = [];
+
+    /** When true, schema changes are silently dropped, as a refused ALTER would be. */
+    public bool $failDdl = false;
+
     public function get_charset_collate(): string
     {
         return 'DEFAULT CHARACTER SET utf8mb4';
@@ -135,8 +141,30 @@ class FakeWpdb
 
     public function createFromSql(string $sql): void
     {
-        if (preg_match('/CREATE TABLE (\S+)/', $sql, $m) === 1) {
-            $this->tables[$m[1]] ??= [];
+        if ($this->failDdl || preg_match('/CREATE TABLE (\S+)/', $sql, $m) !== 1) {
+            return;
         }
+        $this->tables[$m[1]] ??= [];
+        preg_match_all('/^\s+([a-z_]+) [a-z]/m', $sql, $cols);
+        $wanted = array_values(array_diff($cols[1], ['key']));
+        $this->columns[$m[1]] = array_values(array_unique(array_merge($this->columns[$m[1]] ?? [], $wanted)));
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function get_col(string $query): array
+    {
+        $this->queries[] = $query;
+        if (preg_match('/^SHOW COLUMNS FROM (\S+)$/', $query, $m) === 1) {
+            return $this->columns[$m[1]] ?? [];
+        }
+
+        return [];
+    }
+
+    public function dropColumn(string $table, string $column): void
+    {
+        $this->columns[$table] = array_values(array_diff($this->columns[$table] ?? [], [$column]));
     }
 }
