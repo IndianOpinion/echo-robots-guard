@@ -5,6 +5,7 @@ tests/fixtures/robots/** -text
 
 # Kept out of release archives (git archive, Composer dist).
 /.github            export-ignore
+/bin                export-ignore
 /tests              export-ignore
 /.editorconfig      export-ignore
 /.gitattributes     export-ignore

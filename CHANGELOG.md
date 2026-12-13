@@ -6,6 +6,13 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `languages/echo-robots-guard.pot`, the translation template for every
+  translatable string and the plugin header, so the declared
+  `Domain Path: /languages` has something to translate from. `composer
+  make-pot` regenerates it, and a test fails when it is out of date (#13).
+
 ### Changed
 
 - README: the Composer install now works while the Packagist listing is

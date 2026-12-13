@@ -8,6 +8,7 @@
     <file>echo-robots-guard.php</file>
     <file>uninstall.php</file>
     <file>mu-loader</file>
+    <file>bin</file>
 
     <arg name="extensions" value="php"/>
     <arg name="colors"/>
@@ -31,6 +32,7 @@
         <exclude-pattern>echo-robots-guard.php</exclude-pattern>
         <exclude-pattern>examples/*</exclude-pattern>
         <exclude-pattern>tests/*</exclude-pattern>
+        <exclude-pattern>bin/*</exclude-pattern>
     </rule>
 
     <!-- The stub layer mirrors WordPress names, which are snake_case. -->

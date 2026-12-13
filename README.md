@@ -23,6 +23,7 @@ it integrates with.
 - [Hooks and API](#hooks-and-api)
 - [Limitations](#limitations)
 - [FAQ](#faq)
+- [Translations](#translations)
 - [Licence](#licence)
 
 ## Install
@@ -326,6 +327,13 @@ the Plugins screen does all of this on every site.
 
 **Does it phone home?** No. The only outbound request is the robots.txt
 fetch for each origin your importer reads.
+
+## Translations
+
+The text domain is `echo-robots-guard` and the template is
+[`languages/echo-robots-guard.pot`](languages/echo-robots-guard.pot). Put
+`echo-robots-guard-<locale>.mo` files in `languages/` inside the plugin, or in
+`wp-content/languages/plugins/`, which survives updates.
 
 ## Licence
 
