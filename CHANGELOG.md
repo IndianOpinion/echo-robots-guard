@@ -6,6 +6,13 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- A test that pins the `wp echo-robots-guard check` synopsis in the command
+  docblock and the README to `<url>... [--token=<token>] [--fresh]
+  [--format=<format>]`, so a malformed or missing option fails the suite
+  (#12).
+
 ### Changed
 
 - README: the Composer install now works while the Packagist listing is
