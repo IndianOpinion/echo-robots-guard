@@ -1,0 +1,389 @@
+# Copyright (c) 2026 Indian Opinion
+# This file is distributed under the MIT licence.
+msgid ""
+msgstr ""
+"Project-Id-Version: Echo Robots Guard 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/IndianOpinion/echo-robots-guard/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: echo-robots-guard\n"
+
+#. Plugin Name of the plugin
+#: echo-robots-guard.php
+#: src/Admin/AdminPage.php:53
+#: src/Admin/AdminPage.php:54
+#: src/Admin/AdminPage.php:227
+msgid "Echo Robots Guard"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: echo-robots-guard.php
+msgid "https://github.com/IndianOpinion/echo-robots-guard"
+msgstr ""
+
+#. Description of the plugin
+#: echo-robots-guard.php
+msgid "Checks the publisher's robots.txt (RFC 9309) before the Echo RSS importer downloads an article page, and skips pages that are disallowed for your product token."
+msgstr ""
+
+#. Author of the plugin
+#: echo-robots-guard.php
+msgid "Indian Opinion"
+msgstr ""
+
+#. Author URI of the plugin
+#: echo-robots-guard.php
+msgid "https://indianopinion.org"
+msgstr ""
+
+#: src/Admin/AdminPage.php:73
+msgid "You are not allowed to change these settings."
+msgstr ""
+
+#: src/Admin/AdminPage.php:100
+msgid "You are not allowed to clear the robots.txt cache."
+msgstr ""
+
+#. translators: %s: product token
+#: src/Admin/AdminPage.php:123
+#, php-format
+msgid "Please confirm the product token %s below, or change it. Publishers write robots.txt rules for this name, so keep it stable once published. On a site that already imports, consider shadow mode first to review what would be skipped."
+msgstr ""
+
+#. translators: %s: setting name
+#: src/Admin/AdminPage.php:130
+#, php-format
+msgid "The value for \"%s\" is not valid; the default is used instead."
+msgstr ""
+
+#: src/Admin/AdminPage.php:135
+msgid "The cache TTL is above 24 hours. RFC 9309 2.4 says a crawler should not use a cached robots.txt for more than 24 hours."
+msgstr ""
+
+#: src/Admin/AdminPage.php:138
+msgid "Fail open is in use: unreachable robots.txt files are treated as allowing access. This is not RFC 9309 compliant, and the public statement says so."
+msgstr ""
+
+#: src/Admin/AdminPage.php:143
+msgid "No Echo calls seen yet. The check runs when Echo imports an item."
+msgstr ""
+
+#: src/Admin/AdminPage.php:145
+msgid "No Echo calls seen in the last 7 days. Is Echo still importing?"
+msgstr ""
+
+#: src/Admin/AdminPage.php:163
+msgid "Settings saved."
+msgstr ""
+
+#. translators: %s: setting name
+#: src/Admin/AdminPage.php:170
+#, php-format
+msgid "The value given for \"%s\" was not valid and was not saved; the previous value is kept."
+msgstr ""
+
+#: src/Admin/AdminPage.php:176
+msgid "robots.txt cache cleared."
+msgstr ""
+
+#: src/Admin/AdminPage.php:193
+msgid "Echo Robots Guard is using a product token derived from the site title."
+msgstr ""
+
+#: src/Admin/AdminPage.php:195
+msgid "Confirm or change the token."
+msgstr ""
+
+#: src/Admin/AdminPage.php:224
+msgid "You are not allowed to view this page."
+msgstr ""
+
+#: src/Admin/AdminPage.php:253
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/AdminPage.php:259
+#: src/Admin/AdminPage.php:380
+msgid "Mode"
+msgstr ""
+
+#: src/Admin/AdminPage.php:260
+msgid "Enforce: skip disallowed items"
+msgstr ""
+
+#: src/Admin/AdminPage.php:261
+msgid "Shadow: log only (trial setting for an existing site)"
+msgstr ""
+
+#: src/Admin/AdminPage.php:262
+msgid "Off"
+msgstr ""
+
+#: src/Admin/AdminPage.php:264
+msgid "Product token"
+msgstr ""
+
+#: src/Admin/AdminPage.php:264
+msgid "Publishers write \"User-agent: <token>\" for this name. Letters, \"_\" and \"-\", up to 64."
+msgstr ""
+
+#: src/Admin/AdminPage.php:265
+msgid "Unreachable robots.txt"
+msgstr ""
+
+#: src/Admin/AdminPage.php:266
+msgid "Fail closed: treat as disallowed (RFC 9309)"
+msgstr ""
+
+#: src/Admin/AdminPage.php:267
+msgid "Fail open: treat as allowed (not RFC 9309 compliant)"
+msgstr ""
+
+#: src/Admin/AdminPage.php:269
+msgid "Cache TTL (seconds)"
+msgstr ""
+
+#: src/Admin/AdminPage.php:269
+msgid "300 to 604800. RFC 9309 suggests at most 86400."
+msgstr ""
+
+#: src/Admin/AdminPage.php:270
+msgid "Cache TTL after an error (seconds)"
+msgstr ""
+
+#: src/Admin/AdminPage.php:270
+msgid "60 up to the cache TTL."
+msgstr ""
+
+#: src/Admin/AdminPage.php:271
+msgid "Stale copy window (seconds)"
+msgstr ""
+
+#: src/Admin/AdminPage.php:271
+msgid "0 (off) to 7776000."
+msgstr ""
+
+#: src/Admin/AdminPage.php:272
+msgid "Fetch timeout (seconds)"
+msgstr ""
+
+#: src/Admin/AdminPage.php:272
+msgid "1 to 30."
+msgstr ""
+
+#: src/Admin/AdminPage.php:273
+msgid "robots.txt fetches per request"
+msgstr ""
+
+#: src/Admin/AdminPage.php:273
+msgid "Items past the cap use a stale copy or the failure policy."
+msgstr ""
+
+#: src/Admin/AdminPage.php:274
+msgid "Bot page URL"
+msgstr ""
+
+#. translators: %s: URL
+#: src/Admin/AdminPage.php:276
+#, php-format
+msgid "Named in the fetch user agent. Empty means %s."
+msgstr ""
+
+#: src/Admin/AdminPage.php:279
+msgid "Contact email for opt-outs"
+msgstr ""
+
+#: src/Admin/AdminPage.php:279
+msgid "Shown in the statement. Optional."
+msgstr ""
+
+#: src/Admin/AdminPage.php:280
+msgid "Skip hosts"
+msgstr ""
+
+#: src/Admin/AdminPage.php:280
+msgid "Space separated. A leading \".\" also matches subdomains. Use for aggregator redirect hosts."
+msgstr ""
+
+#: src/Admin/AdminPage.php:282
+msgid "Fetch user agent"
+msgstr ""
+
+#: src/Admin/AdminPage.php:285
+msgid "Save settings"
+msgstr ""
+
+#: src/Admin/AdminPage.php:285
+msgid "Confirm and save"
+msgstr ""
+
+#. translators: %s: constant name
+#: src/Admin/AdminPage.php:330
+#, php-format
+msgid "Fixed in code by %s (read-only)."
+msgstr ""
+
+#: src/Admin/AdminPage.php:338
+msgid "Counters"
+msgstr ""
+
+#: src/Admin/AdminPage.php:345
+msgid "Counter"
+msgstr ""
+
+#: src/Admin/AdminPage.php:346
+msgid "Echo today"
+msgstr ""
+
+#: src/Admin/AdminPage.php:346
+msgid "Echo all time"
+msgstr ""
+
+#: src/Admin/AdminPage.php:347
+msgid "API today"
+msgstr ""
+
+#: src/Admin/AdminPage.php:347
+msgid "API all time"
+msgstr ""
+
+#: src/Admin/AdminPage.php:362
+msgid "No Echo calls seen yet."
+msgstr ""
+
+#. translators: %s: date and time
+#: src/Admin/AdminPage.php:365
+#, php-format
+msgid "Last Echo call: %s UTC."
+msgstr ""
+
+#: src/Admin/AdminPage.php:372
+msgid "Blocked and would-block (last 100)"
+msgstr ""
+
+#: src/Admin/AdminPage.php:375
+msgid "Nothing yet."
+msgstr ""
+
+#: src/Admin/AdminPage.php:379
+msgid "Time (UTC)"
+msgstr ""
+
+#: src/Admin/AdminPage.php:380
+msgid "Rule"
+msgstr ""
+
+#: src/Admin/AdminPage.php:396
+msgid "robots.txt cache"
+msgstr ""
+
+#: src/Admin/AdminPage.php:400
+msgid "Unreachable for more than 7 days"
+msgstr ""
+
+#. translators: %s: date
+#: src/Admin/AdminPage.php:407
+#, php-format
+msgid "since %s UTC"
+msgstr ""
+
+#: src/Admin/AdminPage.php:416
+msgid "The cache is empty."
+msgstr ""
+
+#: src/Admin/AdminPage.php:418
+msgid "Origin"
+msgstr ""
+
+#: src/Admin/AdminPage.php:419
+msgid "Outcome"
+msgstr ""
+
+#: src/Admin/AdminPage.php:419
+msgid "Fetched (UTC)"
+msgstr ""
+
+#: src/Admin/AdminPage.php:420
+msgid "Expires (UTC)"
+msgstr ""
+
+#: src/Admin/AdminPage.php:428
+msgid "Clear"
+msgstr ""
+
+#: src/Admin/AdminPage.php:435
+msgid "Clear the whole cache"
+msgstr ""
+
+#. translators: %s: product token
+#: src/Statement.php:33
+#, php-format
+msgid "Before this site downloads an article page found in a news feed, it reads the publisher's robots.txt and checks the page against the rules for the product token %s. Pages that robots.txt disallows for that token are not downloaded."
+msgstr ""
+
+#. translators: %s: product token
+#: src/Statement.php:39
+#, php-format
+msgid "This site is trialling a robots.txt check for the product token %s. Article pages that robots.txt disallows for that token are recorded for review, but they are not yet skipped."
+msgstr ""
+
+#. translators: %s: product token
+#: src/Statement.php:45
+#, php-format
+msgid "The robots.txt check for the product token %s is switched off on this site at the moment."
+msgstr ""
+
+#. translators: %s: user agent string
+#: src/Statement.php:53
+#, php-format
+msgid "robots.txt is fetched with the user agent %s. The article downloads themselves are made by the importer and may carry a different user agent, so please write your rules for the product token."
+msgstr ""
+
+#: src/Statement.php:56
+msgid "The check follows RFC 9309: the group that names the token is used, otherwise the \"*\" group; the longest matching rule wins; on a tie between Allow and Disallow, Allow wins."
+msgstr ""
+
+#: src/Statement.php:59
+msgid "If robots.txt cannot be reached (a server error, a timeout, or 429 Too Many Requests), it is treated as allowing access. In this respect the site does not follow RFC 9309, which asks for complete disallow."
+msgstr ""
+
+#: src/Statement.php:60
+msgid "If robots.txt cannot be reached (a server error, a timeout, or 429 Too Many Requests), every page on that site is treated as disallowed, unless a recent copy of the file is held."
+msgstr ""
+
+#: src/Statement.php:61
+msgid "A robots.txt that answers 404 or another 4xx status is treated as allowing everything."
+msgstr ""
+
+#. translators: 1: hours, 2: minutes
+#: src/Statement.php:66
+#, php-format
+msgid "robots.txt is cached for %1$s hours, or %2$s minutes after an error."
+msgstr ""
+
+#. translators: %s: list of host names
+#: src/Statement.php:76
+#, php-format
+msgid "Links on these hosts are not checked, because their robots.txt speaks for a redirect service rather than the publisher: %s."
+msgstr ""
+
+#: src/Statement.php:79
+msgid "Links on some hosts are not checked, because their robots.txt speaks for a redirect service rather than the publisher."
+msgstr ""
+
+#: src/Statement.php:83
+msgid "The news feeds themselves are fetched without a robots.txt check; only article pages are covered."
+msgstr ""
+
+#. translators: %s: robots.txt lines
+#: src/Statement.php:87
+#, php-format
+msgid "To opt out, add these lines to your robots.txt: %s"
+msgstr ""
+
+#. translators: %s: email address
+#: src/Statement.php:94
+#, php-format
+msgid "To have a feed removed, write to %s."
+msgstr ""

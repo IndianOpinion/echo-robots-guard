@@ -39,6 +39,18 @@ composer check     # all three
 CI runs lint, phpcs, PHPStan and PHPUnit on PHP 8.1, 8.2 and 8.3. Write
 8.1-compatible code.
 
+## Translations
+
+`languages/echo-robots-guard.pot` is the translation template and ships with
+the plugin. When you add or change a translatable string, regenerate it:
+
+```sh
+composer make-pot  # same as: php bin/make-pot.php
+```
+
+A test fails when the template is out of date. `wp i18n make-pot .
+languages/echo-robots-guard.pot` gives an equivalent file if you have WP-CLI.
+
 ## Style
 
 - `declare(strict_types=1);` in every PHP file.
